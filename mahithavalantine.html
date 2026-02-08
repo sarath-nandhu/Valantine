@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine 💖</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Comic Sans MS', cursive;
+    background: peachpuff;
+    overflow: hidden;
+}
+
+/* Pages */
+.page {
+    display: none;
+    height: 100vh;
+    width: 100vw;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+}
+.active {
+    display: flex;
+}
+
+h1, h2 {
+    color: #d6336c;
+}
+
+/* Buttons */
+button {
+    padding: 12px 28px;
+    font-size: 18px;
+    border-radius: 30px;
+    border: none;
+    margin: 10px;
+}
+#yesBtn {
+    background: #ff4d6d;
+    color: white;
+}
+#noBtn {
+    background: #adb5bd;
+    position: absolute;
+}
+
+/* Heart rain */
+.heart {
+    position: fixed;
+    top: -10px;
+    font-size: 20px;
+    animation: fall linear infinite;
+    color: #ff5d8f;
+    opacity: 0.6;
+}
+@keyframes fall {
+    to {
+        transform: translateY(110vh);
+    }
+}
+
+/* Hug animation */
+.hug-container {
+    margin-top: 20px;
+    animation: hug 2.5s infinite ease-in-out;
+}
+@keyframes hug {
+    0% { transform: scale(1) translateX(0); }
+    50% { transform: scale(1.05) translateX(-5px); }
+    100% { transform: scale(1) translateX(0); }
+}
+
+.hug-container img {
+    width: 80%;
+    max-width: 320px;
+    border-radius: 25px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* Music button */
+.music-btn {
+    position: fixed;
+    bottom: 15px;
+    right: 15px;
+    background: #ff4d6d;
+    color: white;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    font-size: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background Music -->
+<audio id="music" loop>
+    <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_8b7b3f8c63.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music-btn" onclick="toggleMusic()">🎵</button>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+    <h1>Mahitha will you be my Valentine? 💖</h1>
+    <button id="yesBtn" onclick="goNext()">Yes 💕</button>
+    <button id="noBtn" onmouseover="moveNo()">No</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+    <h1>Forever Together ❤️</h1>
+
+    <div class="hug-container">
+        <img src="couple.png" alt="Couple Hug">
+    </div>
+
+    <h2>My Heart is Yours 💞</h2>
+</div>
+
+<script>
+/* No button logic */
+let texts = ["No", "please 🥺", "😶"];
+let index = 0;
+const noBtn = document.getElementById("noBtn");
+
+function moveNo() {
+    if (index < texts.length - 1) {
+        index++;
+        noBtn.innerText = texts[index];
+    } else {
+        noBtn.style.display = "none";
+    }
+    noBtn.style.left = Math.random() * (window.innerWidth - 100) + "px";
+    noBtn.style.top = Math.random() * (window.innerHeight - 50) + "px";
+}
+
+/* Go next */
+function goNext() {
+    document.getElementById("page1").classList.remove("active");
+    document.getElementById("page2").classList.add("active");
+    document.getElementById("music").play();
+}
+
+/* Music toggle */
+function toggleMusic() {
+    const music = document.getElementById("music");
+    music.paused ? music.play() : music.pause();
+}
+
+/* Heart rain */
+setInterval(() => {
+    const h = document.createElement("div");
+    h.className = "heart";
+    h.innerText = "💗";
+    h.style.left = Math.random() * 100 + "vw";
+    h.style.animationDuration = (5 + Math.random() * 3) + "s";
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 8000);
+}, 350);
+</script>
+
+</body>
+</html>
